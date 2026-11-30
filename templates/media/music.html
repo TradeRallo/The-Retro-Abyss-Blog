@@ -1,0 +1,123 @@
+
+{% extends "layout.html" %}
+
+{% load static %}
+
+{% block content %}
+<div class="navpanel">
+
+    <!-- Навигация Gallery -->
+    <div class="gallery-tabs">
+        <a href="{% url 'arts_show' %}">
+            <button class="{% if request.resolver_match.url_name == 'arts_show' %}active-btn{% else %}main-btn{% endif %}">
+                ARTS
+            </button>
+        </a>
+        <a href="{% url 'music_show' %}">
+            <button class="{% if request.resolver_match.url_name == 'music_show' %}active-btn{% else %}main-btn{% endif %}">
+                MUSIC
+            </button>
+        </a>
+    </div>
+
+    <!-- Раздел с музыкой -->
+    <div class="gallery-section" id="musicSection">
+
+        <div class="media-grid">
+
+            {% for track in tracks %}
+
+                <div class="media-card"
+                     onclick="openPlayer(
+                         '{{ track.audio_file.url|escapejs }}',
+                         '{{ track.title|escapejs }}'
+                     )">
+
+                    {% if track.cover %}
+                        <img
+                            src="{{ track.cover.url }}"
+                            alt="{{ track.title }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <div class="media-placeholder">
+                            No cover available
+                        </div>
+                    {% endif %}
+
+                    <div class="media-info">
+                        <h3>{{ track.title }}</h3>
+
+                        {% if track.description %}
+                            <p>{{ track.description }}</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No music available yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===== Music Player Overlay ===== -->
+<div class="player-overlay" id="playerOverlay">
+
+    <div class="player-window">
+
+        <button class="player-close" onclick="closePlayer()">
+            X
+        </button>
+
+        <h2 id="playerTitle">Track title</h2>
+
+        <audio id="musicPlayer" preload="metadata"></audio>
+
+        <div class="player-controls">
+
+            <button id="playPauseBtn" onclick="togglePlay()">
+                PLAY
+            </button>
+
+            <input
+                type="range"
+                id="progressBar"
+                value="0"
+                min="0"
+                max="100"
+            >
+
+            <div class="player-time">
+                <span id="currentTime">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+
+            <label for="volumeControl">VOLUME</label>
+
+            <input
+                type="range"
+                id="volumeControl"
+                min="0"
+                max="1"
+                step="0.01"
+                value="1"
+            >
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{% static 'media/js/music-player.js' %}"></script>
+
+{% endblock %}

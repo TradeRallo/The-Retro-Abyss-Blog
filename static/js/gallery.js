@@ -24,3 +24,29 @@ document.getElementById('nextSong').addEventListener('click', () => {
     player.src = songs[songIndex];
     player.play();
 });
+
+// ===== Gallery Navigation =====
+const galleryTabs = document.querySelectorAll('.gallery-tab');
+const gallerySections = document.querySelectorAll('.gallery-section');
+
+galleryTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+
+        // Сбрасываем активное состояние кнопок
+        galleryTabs.forEach(item => {
+            item.classList.remove('active');
+        });
+
+        // Скрываем все разделы
+        gallerySections.forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // Активируем выбранную кнопку
+        tab.classList.add('active');
+
+        // Показываем соответствующий раздел
+        const target = document.getElementById(tab.dataset.target);
+        target.classList.add('active');
+    });
+});

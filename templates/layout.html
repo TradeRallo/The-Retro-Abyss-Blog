@@ -29,7 +29,7 @@
                     </a>
 
                     <a href="{% url 'gallery' %}">
-                        <button class="{% if request.resolver_match.url_name == 'gallery' %}active-btn{% else %}main-btn-inactive{% endif %}" disabled>
+                        <button class="{% if request.resolver_match.url_name == 'gallery' or request.resolver_match.url_name == 'arts_show' or request.resolver_match.url_name == 'music_show' %} active-btn {% else %} main-btn {% endif %}">
                             GALLERY
                         </button>
                     </a>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="container right-panel">
                     <button class="active-btn">EN</button>
-                    <button class="main-btn">JP</button>
+                    <button class="main-btn-inactive" disabled>JP</button>
                 </div>
             </div>
         </div>
@@ -91,7 +91,7 @@
             {% endif %}
             <div class="copyright">
                 <!-- <p>Version: 08.1</p> -->
-                <p>© 2007 Retro Abyss Blog</p>
+                <p>© 2008 Retro Abyss Blog</p>
             </div>
         </footer>
     </div>

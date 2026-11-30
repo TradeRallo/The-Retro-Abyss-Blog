@@ -1,0 +1,122 @@
+
+{% extends "layout.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="navpanel">
+
+    <!-- Навигация Gallery -->
+    <div class="gallery-tabs">
+
+        <a href="{% url 'arts_show' %}">
+            <button class="{% if request.resolver_match.url_name == 'arts_show' %}active-btn{% else %}main-btn{% endif %}">
+                ARTS
+            </button>
+        </a>
+
+        <a href="{% url 'music_show' %}">
+            <button class="{% if request.resolver_match.url_name == 'music_show' %}active-btn{% else %}main-btn{% endif %}">
+                MUSIC
+            </button>
+        </a>
+
+    </div>
+
+
+    <!-- Раздел с артами -->
+    <div class="gallery-section active" id="artsSection">
+
+        <div class="media-grid">
+
+            {% for art in arts %}
+
+                <div class="media-card art-card"
+                     data-image="{{ art.image.url }}"
+                     data-title="{{ art.title }}"
+                     data-description="{{ art.description|default:''|escape }}"
+                     data-date="{{ art.published_at|date:'Y.m.d' }}">
+
+
+                    <img
+                        src="{{ art.image.url }}"
+                        alt="{{ art.title }}"
+                        loading="lazy"
+                    >
+
+                    <div class="media-info">
+                        <h3>{{ art.title }}</h3>
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <p class="empty-message">
+                    No artworks available yet.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ===== Art Viewer ===== -->
+
+    <div class="art-viewer" id="artViewer">
+
+        <!-- Кнопка закрытия -->
+        <button class="viewer-close"
+                id="viewerClose"
+                aria-label="Close viewer">
+            &times;
+        </button>
+
+        <!-- Предыдущий арт -->
+        <button class="viewer-nav viewer-prev"
+                id="viewerPrev"
+                aria-label="Previous image">
+            &#10094;
+        </button>
+
+        <!-- Содержимое вьювера -->
+        <div class="viewer-content">
+
+            <div class="viewer-image-container">
+                <img id="viewerImage" src="" alt="">
+            </div>
+
+            <!-- Информация об арте -->
+            <div class="viewer-info">
+
+                <div class="viewer-text">
+                    <h2 id="viewerTitle"></h2>
+                    <p id="viewerDescription"></p>
+                    <p id="viewerDate"></p>
+                </div>
+
+                <div class="viewer-counter" id="viewerCounter">
+                    1 / 1
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Следующий арт -->
+        <button class="viewer-nav viewer-next"
+                id="viewerNext"
+                aria-label="Next image">
+            &#10095;
+        </button>
+
+    </div>
+
+</div>
+
+<!-- JavaScript вьювера -->
+<script src="{% static 'js/art-viewer.js' %}"></script>
+
+{% endblock %}

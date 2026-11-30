@@ -57,7 +57,7 @@ body {
 }
 
 .navpanel .main-btn-inactive {
-    background: linear-gradient(180deg, ##595959 0%, ##171717 100%);
+    background: linear-gradient(180deg, #595959 0%, #171717 100%);
     color: #8c8c8c;
 }
 
@@ -245,3 +245,315 @@ footer .copyright p {
     font-family: "Tahoma", sans-serif;
     font-size: 16px;
 }
+
+
+
+
+/* ====================== Gallery ====================== */
+
+/* ===== Gallery Navigation ===== */
+
+.gallery-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: #A3A3A3;
+    border: 1px solid #000;
+    box-shadow: 0px 3px 6px #444;
+}
+
+.gallery-tab {
+    padding: 8px 20px;
+    background: #555;
+    color: #fff;
+    border: 1px solid #000;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.gallery-tab:hover {
+    background: #777;
+}
+
+.gallery-tab.active {
+    background: #222;
+    border-color: #fff;
+}
+
+/* ===== Gallery Sections ===== */
+
+.gallery-section {
+    display: block;
+}
+
+
+/* ===== Gallery Cards ===== */
+
+#artsSection .media-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    width: 100%;
+    box-sizing: border-box;
+
+    /* Расстояние между карточками */
+    column-gap: 9.09%;
+    row-gap: 30px;
+
+    justify-content: stretch;
+    align-items: start;
+}
+
+#artsSection .media-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background: #A3A3A3;
+    border: 1px solid #000;
+    box-shadow: 0px 3px 6px #444;
+
+    cursor: pointer;
+
+
+}
+
+#artsSection .media-card:hover {
+    transform: none;
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+#artsSection .media-card img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+
+    object-fit: cover;
+}
+
+.media-info {
+    padding: 5px;
+    text-align: center;
+}
+
+.media-info h3 {
+    margin: 0;
+    font-size: 12px;
+    color: #fff;
+}
+
+/* ===== Responsive Grid ===== */
+
+@media (max-width: 900px) {
+    #artsSection .media-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    #artsSection .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        row-gap: 20px;
+    }
+}
+
+
+
+
+
+
+
+/* ====================== Art Viewer ====================== */
+
+.art-viewer {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 80px;
+    box-sizing: border-box;
+}
+
+.art-viewer.active {
+    display: flex;
+}
+
+.viewer-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.viewer-image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.viewer-image-container img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.viewer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1000px;
+
+    padding: 15px 20px;
+    margin-top: 15px;
+
+    box-sizing: border-box;
+
+    background: #A3A3A3;
+    border: 1px solid #000;
+    box-shadow: 0 3px 8px #000;
+}
+
+.viewer-text h2 {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 18px;
+}
+
+.viewer-text p {
+    margin: 0;
+    margin-top: 5px;
+    color: #eee;
+    font-size: 13px;
+}
+
+.viewer-text span {
+    margin: 0;
+    color: #eee;
+    font-size: 13px;
+}
+
+.viewer-counter {
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    margin-left: 15px;
+}
+
+.viewer-close,
+.viewer-nav {
+    position: absolute;
+
+    background: linear-gradient(180deg, #777777 0%, #2C2C2C 100%);
+    color: #fff;
+
+    border: 1px solid #000;
+
+    padding: 10px auto;
+    box-shadow: 0px 3px 6px #444;
+    padding: 0 10px;
+
+    cursor: pointer;
+}
+
+.viewer-close:hover,
+.viewer-nav:hover {
+    background: linear-gradient(180deg, #CECECE 0%, #2C2C2C 100%);
+    border-color: #fff;
+}
+
+.viewer-close {
+    top: 20px;
+    right: 25px;
+
+    width: 40px;
+    height: 40px;
+
+    font-size: 28px;
+    line-height: 1;
+}
+
+.viewer-nav {
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 55px;
+
+    font-size: 20px;
+}
+
+.viewer-prev {
+    left: 20px;
+}
+
+.viewer-next {
+    right: 20px;
+}
+
+/* ===== Viewer Responsive ===== */
+
+@media (max-width: 600px) {
+    .art-viewer {
+        padding: 65px 45px 25px;
+    }
+
+    .viewer-info {
+        padding: 10px;
+    }
+
+    .viewer-text h2 {
+        font-size: 14px;
+    }
+
+    .viewer-text p {
+        font-size: 11px;
+    }
+
+    .viewer-nav {
+        width: 35px;
+        height: 45px;
+    }
+
+    .viewer-prev {
+        left: 5px;
+    }
+
+    .viewer-next {
+        right: 5px;
+    }
+}
+
+
