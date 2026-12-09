@@ -1,24 +1,24 @@
 
 {% extends "layout.html" %}
-
 {% load static %}
 
 {% block content %}
+
 <div class="navpanel">
 
     <!-- Навигация Gallery -->
     <div class="gallery-tabs">
+
         <a href="{% url 'arts_show' %}">
-            <button class="{% if request.resolver_match.url_name == 'arts_show' %}active-btn{% else %}main-btn{% endif %}">
-                ARTS
-            </button>
+            <button class="main-btn">ARTS</button>
         </a>
+
         <a href="{% url 'music_show' %}">
-            <button class="{% if request.resolver_match.url_name == 'music_show' %}active-btn{% else %}main-btn{% endif %}">
-                MUSIC
-            </button>
+            <button class="active-btn">MUSIC</button>
         </a>
+
     </div>
+
 
     <!-- Раздел с музыкой -->
     <div class="gallery-section" id="musicSection">
@@ -27,11 +27,14 @@
 
             {% for track in tracks %}
 
-                <div class="media-card"
-                     onclick="openPlayer(
-                         '{{ track.audio_file.url|escapejs }}',
-                         '{{ track.title|escapejs }}'
-                     )">
+                <div class="media-card music-card"
+                     data-audio="{% url 'track_audio' track.id %}"
+                     data-title="{{ track.title }}"
+                     data-cover="{% if track.cover %}{{ track.cover.url }}{% endif %}"
+                     data-description="{{ track.description|default:''|escape }}"
+                     data-date="{{ track.published_at|date:'d.m.Y' }}"
+                     role="button"
+                     tabindex="0">
 
                     {% if track.cover %}
                         <img
@@ -46,7 +49,8 @@
                     {% endif %}
 
                     <div class="media-info">
-                        <h3>{{ track.title }}</h3>
+                        <h2>{{ track.title }}</h2>
+                        <h3>{{ track.published_at }}</h3>
 
                         {% if track.description %}
                             <p>{{ track.description }}</p>
@@ -67,50 +71,111 @@
 
     </div>
 
-</div>
 
-<!-- ===== Music Player Overlay ===== -->
-<div class="player-overlay" id="playerOverlay">
+    <!-- ===== Music Player ===== -->
 
-    <div class="player-window">
+    <div class="music-player" id="musicPlayer">
 
-        <button class="player-close" onclick="closePlayer()">
-            X
+        <!-- Кнопка закрытия -->
+        <button class="player-close"
+                id="playerClose"
+                aria-label="Close player">
+            &times;
         </button>
 
-        <h2 id="playerTitle">Track title</h2>
 
-        <audio id="musicPlayer" preload="metadata"></audio>
+        <!-- Содержимое плеера -->
+        <div class="player-content">
 
-        <div class="player-controls">
-
-            <button id="playPauseBtn" onclick="togglePlay()">
-                PLAY
-            </button>
-
-            <input
-                type="range"
-                id="progressBar"
-                value="0"
-                min="0"
-                max="100"
-            >
-
-            <div class="player-time">
-                <span id="currentTime">0:00</span>
-                <span id="duration">0:00</span>
+            <!-- Обложка -->
+            <div class="player-cover">
+                <img id="playerCover" src="" alt="">
             </div>
 
-            <label for="volumeControl">VOLUME</label>
 
-            <input
-                type="range"
-                id="volumeControl"
-                min="0"
-                max="1"
-                step="0.01"
-                value="1"
-            >
+            <!-- Информация о треке -->
+            <div class="player-info">
+
+                <h2 id="playerTitle"></h2>
+
+                <p id="playerDescription"></p>
+
+                <p id="playerDate"></p>
+
+            </div>
+
+
+            <!-- Прогресс воспроизведения -->
+            <div class="player-progress">
+
+                <span id="currentTime">0:00</span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="0.1"
+                >
+
+                <span id="duration">0:00</span>
+
+            </div>
+
+
+            <!-- Управление воспроизведением -->
+            <div class="player-controls">
+
+                <button id="prevTrackBtn"
+                        aria-label="Previous track"
+                        title="Previous track">
+                    &#9198;
+                </button>
+
+                <button id="playPauseBtn"
+                        aria-label="Play or pause">
+                    <span id="playPauseIcon">&#9654;</span>
+                </button>
+
+                <button id="nextTrackBtn"
+                        aria-label="Next track"
+                        title="Next track">
+                    &#9197;
+                </button>
+
+            </div>
+
+            <!-- Режим воспроизведения -->
+            <div class="player-mode">
+
+                <button id="playModeBtn"
+                        aria-label="Playback mode"
+                        title="Playback mode">
+
+                    <span id="playModeIcon">&#9654;</span>
+                    <span id="playModeText">PLAY ONCE</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- Громкость -->
+            <div class="player-volume">
+
+                <span>&#128266;</span>
+
+                <input
+                    type="range"
+                    id="volumeBar"
+                    min="0"
+                    max="1"
+                    value="0.7"
+                    step="0.01"
+                >
+
+            </div>
 
         </div>
 
@@ -118,6 +183,12 @@
 
 </div>
 
-<script src="{% static 'media/js/music-player.js' %}"></script>
+
+<!-- Аудиоэлемент -->
+<audio id="musicAudio" preload="metadata"></audio>
+
+
+<!-- JavaScript плеера -->
+<script src="{% static 'js/music-player.js' %}"></script>
 
 {% endblock %}
